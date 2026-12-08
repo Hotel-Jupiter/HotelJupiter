@@ -117,6 +117,10 @@ a.cv{text-decoration:underline;text-underline-offset:4px;text-decoration-thickne
 .ddmenu a[aria-current=true]{background:var(--mint);color:var(--green)}
 .ddmenu .flag{width:36px;height:24px}
 button.pill{font:inherit;font-weight:500;font-size:16px}
+.ring{stroke-dasharray:16 46;animation:spin 1.4s linear infinite;animation-play-state:var(--ps,paused)}
+@keyframes spin{to{stroke-dashoffset:-62}}
+.logo:hover svg,.pic:hover svg,.logo:focus-visible svg{--ps:running}
+@media(prefers-reduced-motion:reduce){.ring{animation:none}}
 footer{background:var(--lav);color:var(--wine);padding:40px 20px;text-align:center;font-weight:500}
 footer .logo{justify-content:center;color:var(--wine);margin-bottom:8px}
 
@@ -148,18 +152,24 @@ footer .logo{justify-content:center;color:var(--wine);margin-bottom:8px}
     <symbol id="f-es" viewBox="0 0 3 2" preserveAspectRatio="none"><rect width="3" height="2" fill="#aa151b"/><rect y=".5" width="3" height="1" fill="#f1bf00"/></symbol>
     <symbol id="f-lt" viewBox="0 0 3 2" preserveAspectRatio="none"><rect width="3" height="2" fill="#be3a34"/><rect width="3" height="1.333" fill="#046a38"/><rect width="3" height=".667" fill="#ffb81c"/></symbol>
     <symbol id="f-ru" viewBox="0 0 3 2" preserveAspectRatio="none"><rect width="3" height="2" fill="#d52b1e"/><rect width="3" height="1.333" fill="#0039a6"/><rect width="3" height=".667" fill="#fff"/></symbol>
-    <clipPath id="pc"><circle cx="100" cy="100" r="92"/></clipPath>
+    <clipPath id="pc"><circle cx="100" cy="100" r="70"/></clipPath>
     <symbol id="jup" viewBox="0 0 200 200">
+      <g transform="rotate(-16 100 100)">
+        <path d="M2 100a98 26 0 0 1 196 0" fill="none" stroke="#1a2b4c" stroke-width="8" stroke-linecap="round"/><path class="ring" d="M2 100a98 26 0 0 1 196 0" fill="none" stroke="#8acbc1" stroke-width="3" stroke-linecap="round"/>
+      </g>
       <g clip-path="url(#pc)">
         <rect width="200" height="200" fill="#e2f1ee"/>
-        <rect y="18" width="200" height="26" fill="#004c3f"/>
-        <rect y="52" width="200" height="14" fill="#8acbc1"/>
-        <rect y="72" width="200" height="56" fill="#86c9e8"/>
-        <rect y="134" width="200" height="14" fill="#8acbc1"/>
-        <rect y="156" width="200" height="26" fill="#004c3f"/>
+        <rect y="38" width="200" height="16" fill="#004c3f"/>
+        <rect y="60" width="200" height="10" fill="#8acbc1"/>
+        <rect y="76" width="200" height="48" fill="#86c9e8"/>
+        <rect y="130" width="200" height="10" fill="#8acbc1"/>
+        <rect y="146" width="200" height="16" fill="#004c3f"/>
       </g>
-      <circle cx="100" cy="88" r="19" fill="#1a2b4c"/>
-      <path d="M89 98h22l7 42h-36z" fill="#1a2b4c"/>
+      <circle cx="100" cy="84" r="13" fill="#1a2b4c"/>
+      <path d="M93 91h14l4 21h-22z" fill="#1a2b4c"/>
+      <g transform="rotate(-16 100 100)">
+        <path d="M2 100a98 26 0 0 0 196 0" fill="none" stroke="#1a2b4c" stroke-width="8" stroke-linecap="round"/><path class="ring" d="M2 100a98 26 0 0 0 196 0" fill="none" stroke="#8acbc1" stroke-width="3" stroke-linecap="round"/>
+      </g>
     </symbol>
   </defs>
 </svg>
