@@ -96,6 +96,11 @@ details{border-radius:0 56px 56px 0}
 .rsec p{margin:0 0 10px}.rsec ul{margin:0 0 10px;padding-left:22px}.rsec li{margin:4px 0}
 .cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;max-width:780px}
 .card{background:var(--mint);color:var(--green);padding:16px 22px;border-radius:0 30px 30px 0;display:flex;flex-direction:column;gap:4px}
+.card.sos{grid-column:1/-1;background:#a61a16;color:#fff;gap:8px}
+.sosh{display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+.sosn{font-size:clamp(48px,8vw,64px);font-weight:700;line-height:1;color:#fff;text-decoration:none;background:rgba(255,255,255,.14);padding:8px 18px;border-radius:0 40px 40px 0}
+.sosw{display:block;font-size:clamp(18px,2.2vw,22px);font-weight:700}
+.card.sos .cl{opacity:.9}.card.sos p{margin:0}
 .card.alert{background:var(--pink);color:var(--wine)}
 .cl{font-size:14px;font-weight:500}
 .cv{font-size:clamp(20px,2.4vw,24px);font-weight:700;white-space:nowrap;text-decoration:none;color:inherit}
@@ -539,9 +544,19 @@ hu:["Recepció","Cím","ZPOT sürgősségi szám","Szállással kapcsolatos műs
 es:["Recepción","Dirección","Número de emergencia ZPOT","Problemas técnicos del alojamiento, problemas con otros residentes<br>(En los hoteles, acuda a recepción)","Número de emergencia NL Jobs","transporte, aviso de enfermedad, aviso de accidente","Ver en el mapa"],
 lt:["Registratūra","Adresas","ZPOT skubios pagalbos numeris","Techninės problemos, susijusios su apgyvendinimu, problemos su kitais gyventojais<br>(Viešbučiuose kreipkitės į registratūrą)","NL Jobs skubios pagalbos numeris","transportas, pranešimas apie ligą, pranešimas apie nelaimingą atsitikimą","Rodyti žemėlapyje"],
 ru:["Ресепшен","Адрес","Экстренный номер ZPOT","Технические проблемы, связанные с проживанием, проблемы с соседями<br>(В отелях обращайтесь на ресепшен)","Экстренный номер NL Jobs","транспорт, сообщение о болезни, сообщение о несчастном случае","Показать на карте"]};
+const SOS={
+pl:["Numer alarmowy","Policja · Karetka · Straż pożarna","Dzwoń tylko w nagłych sytuacjach, gdy zagrożone jest życie, zdrowie lub mienie – np. pożar, wypadek, przemoc. Połączenie jest bezpłatne. Powiedz, co się stało, i podaj adres: Jupiter 400, Honselersdijk.","Policja – sprawy niepilne:"],
+uk:["Екстрений номер","Поліція · Швидка допомога · Пожежна служба","Телефонуйте лише в надзвичайних ситуаціях, коли під загрозою життя, здоров’я або майно – напр. пожежа, нещасний випадок, насильство. Дзвінок безкоштовний. Скажіть, що сталося, і назвіть адресу: Jupiter 400, Honselersdijk.","Поліція – нетермінові питання:"],
+ro:["Număr de urgență","Poliție · Ambulanță · Pompieri","Sunați doar în situații de urgență, când viața, sănătatea sau bunurile sunt în pericol – de ex. incendiu, accident, violență. Apelul este gratuit. Spuneți ce s-a întâmplat și dați adresa: Jupiter 400, Honselersdijk.","Poliție – situații care nu sunt urgente:"],
+en:["Emergency number","Police · Ambulance · Fire brigade","Call only in an emergency, when life, health or property is in danger – e.g. fire, accident, violence. The call is free. Say what happened and give the address: Jupiter 400, Honselersdijk.","Police – non-urgent matters:"],
+hu:["Segélyhívó szám","Rendőrség · Mentők · Tűzoltóság","Csak vészhelyzetben hívja, ha élet, egészség vagy vagyon van veszélyben – pl. tűz, baleset, erőszak. A hívás ingyenes. Mondja el, mi történt, és adja meg a címet: Jupiter 400, Honselersdijk.","Rendőrség – nem sürgős ügyek:"],
+es:["Número de emergencia","Policía · Ambulancia · Bomberos","Llame solo en caso de emergencia, cuando la vida, la salud o los bienes estén en peligro – p. ej. incendio, accidente, violencia. La llamada es gratuita. Diga qué ha pasado y dé la dirección: Jupiter 400, Honselersdijk.","Policía – asuntos no urgentes:"],
+lt:["Skubios pagalbos numeris","Policija · Greitoji pagalba · Ugniagesiai","Skambinkite tik nelaimės atveju, kai gresia pavojus gyvybei, sveikatai ar turtui – pvz., gaisras, nelaimingas atsitikimas, smurtas. Skambutis nemokamas. Pasakykite, kas atsitiko, ir nurodykite adresą: Jupiter 400, Honselersdijk.","Policija – neskubūs reikalai:"],
+ru:["Экстренный номер","Полиция · Скорая помощь · Пожарная служба","Звоните только в экстренных случаях, когда под угрозой жизнь, здоровье или имущество – напр. пожар, несчастный случай, насилие. Звонок бесплатный. Скажите, что случилось, и назовите адрес: Jupiter 400, Honselersdijk.","Полиция – несрочные вопросы:"]};
 const NUM={rec:"+31 6 22 61 54 14",addr:["Jupiter 400","Honselersdijk 2675 LX"],zpot:"+31 85 487 5925",nl:"+31 85 040 6067"};
 const telLink=n=>n.replace(/\D/g,'').length>=11?`<a class="cv" href="tel:+${n.replace(/\D/g,'')}">${n}</a>`:`<span class="cv">${n}</span>`;
-const infoHTML=c=>{const t=INFO[c];return `<div class="cards">
+const infoHTML=c=>{const t=INFO[c],e=SOS[c];return `<div class="cards">
+<div class="card sos"><div class="sosh"><a class="sosn" href="tel:112">112</a><div><span class="cl">${e[0]}</span><span class="sosw">${e[1]}</span></div></div><p class="cn">${e[2]}</p><span class="cn">${e[3]} <a href="tel:+319008844" style="white-space:nowrap;font-weight:700;color:inherit">0900-8844</a></span></div>
 <div class="card"><span class="cl">${t[0]}</span>${telLink(NUM.rec)}</div>
 <div class="card"><span class="cl">${t[1]}</span><span class="cv addr">${NUM.addr[0]}<br>${NUM.addr[1]}</span><a class="copy" href="https://www.google.com/maps/search/?api=1&amp;query=Jupiter+400%2C+2675+LX+Honselersdijk" target="_blank" rel="noopener">${t[6]}</a></div>
 <div class="card alert"><span class="cl">${t[2]}</span>${telLink(NUM.zpot)}<span class="cn">${t[3]}</span></div>
