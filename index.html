@@ -107,6 +107,16 @@ a.cv{text-decoration:underline;text-underline-offset:4px;text-decoration-thickne
 @media(max-width:600px){.cards{grid-template-columns:minmax(0,1fr)}}
 .video span{font-weight:500;font-size:15px}
 
+.dd{position:relative}
+.pill .k svg.ddchev{width:24px;height:24px;fill:none;stroke:var(--mint);stroke-width:2.6;transition:transform .3s}
+.dd.open .pill .k svg.ddchev{transform:rotate(180deg)}
+.ddmenu{position:absolute;right:0;top:calc(100% + 10px);z-index:20;list-style:none;margin:0;padding:10px;background:#fff;min-width:230px;border-radius:0 28px 28px 28px;box-shadow:0 18px 40px -18px rgba(26,43,76,.45);display:grid;gap:4px;opacity:0;visibility:hidden;transform:translateY(-8px);transition:opacity .25s,transform .25s,visibility .25s}
+.dd.open .ddmenu{opacity:1;visibility:visible;transform:none}
+.ddmenu a{display:flex;align-items:center;gap:14px;min-height:48px;padding:6px 14px;text-decoration:none;color:var(--navy);font-weight:500;font-size:16px;border-radius:0 24px 24px 0}
+.ddmenu a:hover{background:var(--bg)}
+.ddmenu a[aria-current=true]{background:var(--mint);color:var(--green)}
+.ddmenu .flag{width:36px;height:24px}
+button.pill{font:inherit;font-weight:500;font-size:16px}
 footer{background:var(--lav);color:var(--wine);padding:40px 20px;text-align:center;font-weight:500}
 footer .logo{justify-content:center;color:var(--wine);margin-bottom:8px}
 
@@ -156,7 +166,10 @@ footer .logo{justify-content:center;color:var(--wine);margin-bottom:8px}
 
 <header class="wrap bar">
   <a class="logo" href="#" id="home-link"><svg viewBox="0 0 200 200" aria-hidden="true"><use href="#jup"/></svg>Hotel Jupiter</a>
-  <a class="pill" href="#" id="back" hidden><span class="t" id="backlbl">Zmień język</span><svg class="flag" id="curflag" style="width:30px;height:20px"><use href="#f-pl"/></svg><span class="k"><svg><use href="#key"/></svg></span></a>
+  <div class="dd" id="dd" hidden>
+    <button class="pill" type="button" id="back" aria-haspopup="true" aria-expanded="false" aria-controls="langmenu"><span class="t" id="backlbl">Zmień język</span><svg class="flag" id="curflag" style="width:30px;height:20px"><use href="#f-pl"/></svg><span class="k"><svg class="ddchev" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></span></button>
+    <ul class="ddmenu" id="langmenu" role="menu"></ul>
+  </div>
 </header>
 
 <main>
@@ -526,6 +539,7 @@ function render(c){
   document.documentElement.lang=c;
   $('ltitle').textContent=d.tag;
   $('backlbl').textContent=d.back;
+  for(const a of $('langmenu').querySelectorAll('a'))a.setAttribute('aria-current',a.dataset.l===c?'true':'false');
   $('curflag').querySelector('use').setAttribute('href','#f-'+c);
   $('hflag').querySelector('use').setAttribute('href','#f-'+c);
   const vid=vids.includes(c)
@@ -538,7 +552,7 @@ function render(c){
     ['pralnia',d.s[0],`<ol class="rules">${d.laundry.map(r=>`<li><span>${r}</span></li>`).join('')}</ol>`,'c-blue'],
     ['platnosc',PAY[c],vid,'c-green']];
   $('toc').innerHTML=items.map(([,t],i)=>`<a href="#${c}" data-s="${i}">${t}</a>`).join('');
-  $('secs').innerHTML=items.map(([id,t,b,cl],i)=>`<details id="${id}" class="${cl}"${i===0?' open':''}><summary><span class="num">${i+1}</span><h2>${t}</h2>${chev}</summary><div class="body"><div class="inner">${b}</div></div></details>`).join('');
+  $('secs').innerHTML=items.map(([id,t,b,cl],i)=>`<details id="${id}" class="${cl}"><summary><span class="num">${i+1}</span><h2>${t}</h2>${chev}</summary><div class="body"><div class="inner">${b}</div></div></details>`).join('');
 }
 let items=[];
 const still=matchMedia('(prefers-reduced-motion: reduce)');
@@ -570,12 +584,18 @@ $('toc').addEventListener('click',e=>{
   const el=$(items[a.dataset.s][0]);if(!el.open)toggle(el,true);el.scrollIntoView({behavior:'smooth',block:'start'});
 });
 document.querySelector('a[href="#flags-sec"]').addEventListener('click',e=>{e.preventDefault();$('flags-sec').scrollIntoView({behavior:'smooth'});});
-for(const id of ['back','home-link'])$(id).addEventListener('click',e=>{e.preventDefault();location.hash='';show();});
+$('home-link').addEventListener('click',e=>{e.preventDefault();menu(false);location.hash='';show();});
+$('langmenu').innerHTML=order.map(c=>`<li role="none"><a role="menuitem" href="#${c}" data-l="${c}" lang="${c}">${flag(c)}<span>${L[c].name}</span></a></li>`).join('');
+function menu(open){const dd=$('dd');if(open===undefined)open=!dd.classList.contains('open');dd.classList.toggle('open',open);$('back').setAttribute('aria-expanded',open);}
+$('back').addEventListener('click',e=>{e.stopPropagation();menu();});
+$('langmenu').addEventListener('click',()=>menu(false));
+document.addEventListener('click',e=>{if(!e.target.closest('#dd'))menu(false);});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){menu(false);}});
 
 function show(){
   const c=location.hash.slice(1);
   const ok=order.includes(c);
-  $('home').hidden=ok;$('lang').hidden=!ok;$('back').hidden=!ok;
+  $('home').hidden=ok;$('lang').hidden=!ok;$('dd').hidden=!ok;menu(false);
   if(ok)render(c);else document.documentElement.lang='pl';
   window.scrollTo(0,0);
 }
