@@ -22,6 +22,10 @@ h1,h2,h3{font-weight:500;line-height:1.08;text-wrap:balance;margin:0}
 a{color:inherit}
 .wrap{max-width:1240px;margin:0 auto;padding:0 20px}
 [hidden]{display:none!important}
+body{min-height:100vh;min-height:100dvh;display:flex;flex-direction:column}
+body>header,body>main,body>footer{width:100%}
+body>main{flex:1}
+#hero{margin-bottom:clamp(32px,5vw,64px)}
 
 /* top bar */
 .bar{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-block:clamp(20px,4vw,52px) clamp(20px,3vw,40px)}
@@ -47,6 +51,7 @@ a:focus-visible,summary:focus-visible,.pill:focus-visible{outline:3px solid var(
 
 /* flags */
 .pick{padding-block:clamp(36px,5vw,64px)}
+.backlink{display:inline-flex;align-items:center;min-height:44px;margin-bottom:6px;color:var(--green);font-weight:500;text-decoration:none;font-size:17px}
 .pick h2{font-size:clamp(30px,4vw,52px);margin-bottom:10px}
 .pick .sub{margin:0 0 28px;max-width:70ch}
 .flags{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px;list-style:none;margin:0;padding:0}
@@ -202,15 +207,16 @@ footer .logo{justify-content:center;color:var(--wine);margin-bottom:8px}
 
 <main>
   <div id="home">
-    <section class="wrap hero">
+    <section class="wrap hero" id="hero">
       <div class="pic"><svg viewBox="0 0 200 200" role="img" aria-label="Jupiter"><use href="#jup"/></svg></div>
       <div class="main">
         <h1>Hotel Jupiter</h1>
         <p>Witamy! · Welcome! · Ласкаво просимо! · Bun venit!</p>
-        <a class="pill" href="#flags-sec" style="align-self:flex-start"><span>Choose language</span><span class="k"><svg><use href="#key"/></svg></span></a>
+        <a class="pill" href="#jezyk" style="align-self:flex-start"><span>Choose language</span><span class="k"><svg><use href="#key"/></svg></span></a>
       </div>
     </section>
     <section class="wrap pick" id="flags-sec">
+      <a class="backlink" href="#">‹ Back</a>
       <h2>Choose your language</h2>
       <p class="sub">Wybierz język · Оберіть мову · Alegeți limba · Válasszon nyelvet · Elija idioma · Pasirinkite kalbą · Выберите язык</p>
       <ul class="flags" id="flags"></ul>
@@ -617,7 +623,6 @@ $('toc').addEventListener('click',e=>{
   const a=e.target.closest('a[data-s]');if(!a)return;e.preventDefault();
   const el=$(items[a.dataset.s][0]);if(!el.open)toggle(el,true);el.scrollIntoView({behavior:'smooth',block:'start'});
 });
-document.querySelector('a[href="#flags-sec"]').addEventListener('click',e=>{e.preventDefault();$('flags-sec').scrollIntoView({behavior:'smooth'});});
 $('home-link').addEventListener('click',e=>{e.preventDefault();menu(false);location.hash='';show();});
 $('langmenu').innerHTML=order.map(c=>`<li role="none"><a role="menuitem" href="#${c}" data-l="${c}" lang="${c}">${flag(c)}<span>${L[c].name}</span></a></li>`).join('');
 function menu(open){const dd=$('dd');if(open===undefined)open=!dd.classList.contains('open');dd.classList.toggle('open',open);$('back').setAttribute('aria-expanded',open);}
@@ -629,6 +634,7 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'){menu(false);}});
 function show(){
   const c=location.hash.slice(1);
   const ok=order.includes(c);
+  const pick=c==='jezyk';$('hero').hidden=pick;$('flags-sec').hidden=!pick;
   $('home').hidden=ok;$('lang').hidden=!ok;$('dd').hidden=!ok;$('bar').classList.toggle('home',!ok);menu(false);
   if(ok)render(c);else document.documentElement.lang='pl';
   window.scrollTo(0,0);
