@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Hotel Jupiter</title>
-<meta name="claude:search" content="Hotel Jupiter guest information page opened from a QR code. Guests tap one of eight language flags, then read the laundry rules, hotel rules, recreation room rules, accommodation contacts with reception, Wi-Fi and emergency numbers, and a payment instruction video. Mint and dark green blocks with one rounded side, slab serif type and pill buttons with a keyhole circle.">
+<meta name="claude:search" content="Hotel Jupiter guest information page opened from a QR code. Guests tap one of eight language flags, then read the laundry rules, hotel rules, recreation room rules, accommodation contacts with reception, address and emergency numbers, and a payment instruction video. Mint and dark green blocks with one rounded side, slab serif type and pill buttons with a keyhole circle.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Montagu+Slab:opsz,wght@16..144,300;16..144,500;16..144,700&display=swap" rel="stylesheet">
@@ -102,7 +102,8 @@ details{border-radius:0 56px 56px 0}
 a.cv{text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:2px}
 .cn{font-size:14px}
 .crow{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
-.copy{min-height:40px;padding:6px 16px;border:0;border-radius:0 20px 20px 0;background:var(--green);color:var(--mint);font:500 14px "Montagu Slab",serif;cursor:pointer}
+.cv.addr{white-space:normal;line-height:1.25}
+.copy{align-self:flex-start;margin-top:8px;display:inline-flex;align-items:center;text-decoration:none;min-height:40px;padding:6px 16px;border:0;border-radius:0 20px 20px 0;background:var(--green);color:var(--mint);font:500 14px "Montagu Slab",serif;cursor:pointer}
 .copy:focus-visible{outline:3px solid var(--navy);outline-offset:2px}
 @media(max-width:600px){.cards{grid-template-columns:minmax(0,1fr)}}
 .video span{font-weight:500;font-size:15px}
@@ -530,19 +531,19 @@ const recHTML=r=>`<p class="warn">${r.warn}</p><div class="rsec">${r.sec.map(([h
 const tel=p=>p.replace('+31 6 22 61 54 14','<a href="tel:+31622615414" style="white-space:nowrap">+31 6 22 61 54 14</a>');
 const hotHTML=h=>`<div class="rsec">${h.map(([t,ps],i)=>`<h3><span>${i+1}.</span> ${t}</h3>${ps.map(p=>`<p>${tel(p)}</p>`).join('')}`).join('')}</div>`;
 const INFO={
-pl:["Recepcja","Hasło Wi-Fi","Numer alarmowy ZPOT","Problemy techniczne związane z zakwaterowaniem, problemy z mieszkańcami<br>(W przypadku hoteli zgłoś się na recepcję)","Numer alarmowy NL Jobs","transport, zgłaszanie choroby, zgłoszenie wypadku","Kopiuj","Skopiowano"],
-uk:["Рецепція","Пароль Wi-Fi","Екстрений номер ZPOT","Технічні проблеми, пов’язані з проживанням, проблеми з мешканцями<br>(У випадку готелів звертайтеся на рецепцію)","Екстрений номер NL Jobs","транспорт, повідомлення про хворобу, повідомлення про нещасний випадок","Копіювати","Скопійовано"],
-ro:["Recepție","Parola Wi-Fi","Număr de urgență ZPOT","Probleme tehnice legate de cazare, probleme cu ceilalți locatari<br>(În cazul hotelurilor, adresați-vă recepției)","Număr de urgență NL Jobs","transport, anunțarea bolii, raportarea unui accident","Copiază","Copiat"],
-en:["Reception","Wi-Fi password","ZPOT emergency number","Technical problems with your accommodation, problems with other residents<br>(In hotels, please go to reception)","NL Jobs emergency number","transport, reporting sickness, reporting an accident","Copy","Copied"],
-hu:["Recepció","Wi-Fi jelszó","ZPOT sürgősségi szám","Szállással kapcsolatos műszaki problémák, problémák a lakótársakkal<br>(Hotelek esetén forduljon a recepcióhoz)","NL Jobs sürgősségi szám","szállítás, betegség bejelentése, baleset bejelentése","Másolás","Másolva"],
-es:["Recepción","Contraseña Wi-Fi","Número de emergencia ZPOT","Problemas técnicos del alojamiento, problemas con otros residentes<br>(En los hoteles, acuda a recepción)","Número de emergencia NL Jobs","transporte, aviso de enfermedad, aviso de accidente","Copiar","Copiado"],
-lt:["Registratūra","Wi-Fi slaptažodis","ZPOT skubios pagalbos numeris","Techninės problemos, susijusios su apgyvendinimu, problemos su kitais gyventojais<br>(Viešbučiuose kreipkitės į registratūrą)","NL Jobs skubios pagalbos numeris","transportas, pranešimas apie ligą, pranešimas apie nelaimingą atsitikimą","Kopijuoti","Nukopijuota"],
-ru:["Ресепшен","Пароль Wi-Fi","Экстренный номер ZPOT","Технические проблемы, связанные с проживанием, проблемы с соседями<br>(В отелях обращайтесь на ресепшен)","Экстренный номер NL Jobs","транспорт, сообщение о болезни, сообщение о несчастном случае","Копировать","Скопировано"]};
-const NUM={rec:"+31 6 22 61 54 14",wifi:"(usunięte)",zpot:"+31 85 487 5925",nl:"+31 85 040 6067"};
+pl:["Recepcja","Adres","Numer alarmowy ZPOT","Problemy techniczne związane z zakwaterowaniem, problemy z mieszkańcami<br>(W przypadku hoteli zgłoś się na recepcję)","Numer alarmowy NL Jobs","transport, zgłaszanie choroby, zgłoszenie wypadku","Pokaż na mapie"],
+uk:["Рецепція","Адреса","Екстрений номер ZPOT","Технічні проблеми, пов’язані з проживанням, проблеми з мешканцями<br>(У випадку готелів звертайтеся на рецепцію)","Екстрений номер NL Jobs","транспорт, повідомлення про хворобу, повідомлення про нещасний випадок","Показати на мапі"],
+ro:["Recepție","Adresă","Număr de urgență ZPOT","Probleme tehnice legate de cazare, probleme cu ceilalți locatari<br>(În cazul hotelurilor, adresați-vă recepției)","Număr de urgență NL Jobs","transport, anunțarea bolii, raportarea unui accident","Arată pe hartă"],
+en:["Reception","Address","ZPOT emergency number","Technical problems with your accommodation, problems with other residents<br>(In hotels, please go to reception)","NL Jobs emergency number","transport, reporting sickness, reporting an accident","Show on map"],
+hu:["Recepció","Cím","ZPOT sürgősségi szám","Szállással kapcsolatos műszaki problémák, problémák a lakótársakkal<br>(Hotelek esetén forduljon a recepcióhoz)","NL Jobs sürgősségi szám","szállítás, betegség bejelentése, baleset bejelentése","Megnyitás térképen"],
+es:["Recepción","Dirección","Número de emergencia ZPOT","Problemas técnicos del alojamiento, problemas con otros residentes<br>(En los hoteles, acuda a recepción)","Número de emergencia NL Jobs","transporte, aviso de enfermedad, aviso de accidente","Ver en el mapa"],
+lt:["Registratūra","Adresas","ZPOT skubios pagalbos numeris","Techninės problemos, susijusios su apgyvendinimu, problemos su kitais gyventojais<br>(Viešbučiuose kreipkitės į registratūrą)","NL Jobs skubios pagalbos numeris","transportas, pranešimas apie ligą, pranešimas apie nelaimingą atsitikimą","Rodyti žemėlapyje"],
+ru:["Ресепшен","Адрес","Экстренный номер ZPOT","Технические проблемы, связанные с проживанием, проблемы с соседями<br>(В отелях обращайтесь на ресепшен)","Экстренный номер NL Jobs","транспорт, сообщение о болезни, сообщение о несчастном случае","Показать на карте"]};
+const NUM={rec:"+31 6 22 61 54 14",addr:["Jupiter 400","Honselersdijk 2675 LX"],zpot:"+31 85 487 5925",nl:"+31 85 040 6067"};
 const telLink=n=>n.replace(/\D/g,'').length>=11?`<a class="cv" href="tel:+${n.replace(/\D/g,'')}">${n}</a>`:`<span class="cv">${n}</span>`;
 const infoHTML=c=>{const t=INFO[c];return `<div class="cards">
 <div class="card"><span class="cl">${t[0]}</span>${telLink(NUM.rec)}</div>
-<div class="card"><span class="cl">${t[1]}</span><span class="crow"><span class="cv" id="wifi">${NUM.wifi}</span><button class="copy" type="button" data-ok="${t[7]}">${t[6]}</button></span></div>
+<div class="card"><span class="cl">${t[1]}</span><span class="cv addr">${NUM.addr[0]}<br>${NUM.addr[1]}</span><a class="copy" href="https://www.google.com/maps/search/?api=1&amp;query=Jupiter+400%2C+2675+LX+Honselersdijk" target="_blank" rel="noopener">${t[6]}</a></div>
 <div class="card alert"><span class="cl">${t[2]}</span>${telLink(NUM.zpot)}<span class="cn">${t[3]}</span></div>
 <div class="card alert"><span class="cl">${t[4]}</span>${telLink(NUM.nl)}<span class="cn">${t[5]}</span></div></div>`};
 function render(c){
@@ -584,11 +585,6 @@ function toggle(d,open){
 $('secs').addEventListener('click',e=>{
   const sm=e.target.closest('summary');if(!sm)return;
   e.preventDefault();toggle(sm.parentElement);
-});
-$('secs').addEventListener('click',async e=>{
-  const b=e.target.closest('.copy');if(!b)return;
-  try{await navigator.clipboard.writeText(NUM.wifi);const o=b.textContent;b.textContent='✓ '+b.dataset.ok;setTimeout(()=>b.textContent=o,1800);}
-  catch(err){const r=document.createRange();r.selectNodeContents($('wifi'));const sel=getSelection();sel.removeAllRanges();sel.addRange(r);}
 });
 $('toc').addEventListener('click',e=>{
   const a=e.target.closest('a[data-s]');if(!a)return;e.preventDefault();
