@@ -556,11 +556,12 @@ ru:["Экстренный номер","Полиция · Скорая помощ
 const NUM={rec:"+31 6 22 61 54 14",addr:["Jupiter 400","Honselersdijk 2675 LX"],zpot:"+31 85 487 5925",nl:"+31 85 040 6067"};
 const telLink=n=>n.replace(/\D/g,'').length>=11?`<a class="cv" href="tel:+${n.replace(/\D/g,'')}">${n}</a>`:`<span class="cv">${n}</span>`;
 const infoHTML=c=>{const t=INFO[c],e=SOS[c];return `<div class="cards">
-<div class="card sos"><div class="sosh"><a class="sosn" href="tel:112">112</a><div><span class="cl">${e[0]}</span><span class="sosw">${e[1]}</span></div></div><p class="cn">${e[2]}</p><span class="cn">${e[3]} <a href="tel:+319008844" style="white-space:nowrap;font-weight:700;color:inherit">0900-8844</a></span></div>
 <div class="card"><span class="cl">${t[0]}</span>${telLink(NUM.rec)}</div>
 <div class="card"><span class="cl">${t[1]}</span><span class="cv addr">${NUM.addr[0]}<br>${NUM.addr[1]}</span><a class="copy" href="https://www.google.com/maps/search/?api=1&amp;query=Jupiter+400%2C+2675+LX+Honselersdijk" target="_blank" rel="noopener">${t[6]}</a></div>
 <div class="card alert"><span class="cl">${t[2]}</span>${telLink(NUM.zpot)}<span class="cn">${t[3]}</span></div>
-<div class="card alert"><span class="cl">${t[4]}</span>${telLink(NUM.nl)}<span class="cn">${t[5]}</span></div></div>`};
+<div class="card alert"><span class="cl">${t[4]}</span>${telLink(NUM.nl)}<span class="cn">${t[5]}</span></div>
+<div class="card sos"><div class="sosh"><a class="sosn" href="tel:112">112</a><div><span class="cl">${e[0]}</span><span class="sosw">${e[1]}</span></div></div><p class="cn">${e[2]}</p><span class="cn">${e[3]} <a href="tel:+319008844" style="white-space:nowrap;font-weight:700;color:inherit">0900-8844</a></span></div>
+</div>`};
 function render(c){
   const d=L[c];
   document.documentElement.lang=c;
