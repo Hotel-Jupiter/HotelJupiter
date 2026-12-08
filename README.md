@@ -9,4 +9,6 @@ polski, ukraiński, rumuński, angielski, węgierski, hiszpański, litewski, ros
 
 Bezpośredni link do języka: dodaj `#pl`, `#uk`, `#ro`, `#en`, `#hu`, `#es`, `#lt` lub `#ru` na końcu adresu.
 
+Adres strony: https://jakubjedlecki03.github.io/Hotel-Jupiter/
+
 Hosting: GitHub Pages (Settings → Pages → Deploy from a branch → `main` / root).
