@@ -144,19 +144,15 @@ footer .logo{justify-content:center;color:var(--wine);margin-bottom:8px}
  .bar .pill span.t{display:none}.bar .pill{padding-left:6px;gap:6px}
  summary{padding:20px 18px;gap:12px}.num{width:42px;height:42px;font-size:17px}
  details{border-radius:0 44px 44px 0}
- /* phone: name + planet merged into one banner */
- .bar{position:relative;padding:26px 34px 26px 40px;min-height:140px;margin:12px auto 20px}
- .barbg{display:block;position:absolute;inset:0 20px;background:var(--lav);border-radius:0 70px 70px 0;overflow:hidden;z-index:0}
- .barbg svg{position:absolute;width:150px;height:150px;right:22px;top:50%;transform:translateY(-50%)}
- .bar:has(.dd:not([hidden])) .barbg svg{width:104px;height:104px;right:auto;left:calc(50% - 47px)}
- .bar:has(.dd:not([hidden])) .logo{font-size:27px}
- .bar>.logo,.bar>.dd{position:relative;z-index:1}
- .bar .logo{font-size:31px;width:min-content;line-height:1.02;color:var(--green)}
- .bar .logo svg{display:none}
+ /* phone, main page only: name + planet merged into one banner */
+ .bar.home{position:relative;padding:26px 34px 26px 40px;min-height:140px;margin:12px auto 20px}
+ .bar.home .barbg{display:block;position:absolute;inset:0 20px;background:var(--lav);border-radius:0 70px 70px 0;overflow:hidden;z-index:0}
+ .bar.home .barbg svg{position:absolute;width:150px;height:150px;right:22px;top:50%;transform:translateY(-50%)}
+ .bar.home>.logo{position:relative;z-index:1;font-size:31px;width:min-content;line-height:1.02;color:var(--green)}
+ .bar.home .logo svg{display:none}
  .hero .pic{display:none}
  .hero .main h1{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 }
-@media(max-width:370px){.bar{padding-left:34px;padding-right:28px}.bar:has(.dd:not([hidden])) .logo{font-size:23px}.bar:has(.dd:not([hidden])) .barbg svg{width:84px;height:84px;left:calc(50% - 44px)}.bar .pill .k{width:42px;height:42px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
@@ -195,7 +191,7 @@ footer .logo{justify-content:center;color:var(--wine);margin-bottom:8px}
   </defs>
 </svg>
 
-<header class="wrap bar">
+<header class="wrap bar home" id="bar">
   <div class="barbg" aria-hidden="true"><svg viewBox="0 0 200 200"><use href="#jup"/></svg></div>
   <a class="logo" href="#" id="home-link"><svg viewBox="0 0 200 200" aria-hidden="true"><use href="#jup"/></svg>Hotel Jupiter</a>
   <div class="dd" id="dd" hidden>
@@ -633,7 +629,7 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'){menu(false);}});
 function show(){
   const c=location.hash.slice(1);
   const ok=order.includes(c);
-  $('home').hidden=ok;$('lang').hidden=!ok;$('dd').hidden=!ok;menu(false);
+  $('home').hidden=ok;$('lang').hidden=!ok;$('dd').hidden=!ok;$('bar').classList.toggle('home',!ok);menu(false);
   if(ok)render(c);else document.documentElement.lang='pl';
   window.scrollTo(0,0);
 }
