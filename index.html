@@ -117,7 +117,8 @@ a.cv{text-decoration:underline;text-underline-offset:4px;text-decoration-thickne
 .ddmenu a[aria-current=true]{background:var(--mint);color:var(--green)}
 .ddmenu .flag{width:36px;height:24px}
 button.pill{font:inherit;font-weight:500;font-size:16px}
-.ring{stroke-dasharray:16 46;animation:spin 1.4s linear infinite;animation-play-state:var(--ps,paused)}
+.ring{stroke-dasharray:16 46;animation:spin var(--rd,1.4s) linear infinite;animation-play-state:var(--ps,paused)}
+@media(hover:none){:root{--ps:running;--rd:5s}}
 @keyframes spin{to{stroke-dashoffset:-62}}
 .logo:hover svg,.pic:hover svg,.logo:focus-visible svg{--ps:running}
 @media(prefers-reduced-motion:reduce){.ring{animation:none}}
