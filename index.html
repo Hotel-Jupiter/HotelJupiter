@@ -143,6 +143,11 @@ footer .logo{justify-content:center;color:var(--wine);margin-bottom:8px}
  .bar .pill span.t{display:none}.bar .pill{padding-left:6px;gap:6px}
  summary{padding:20px 18px;gap:12px}.num{width:42px;height:42px;font-size:17px}
  details{border-radius:0 44px 44px 0}
+ /* phone: show the name only once per screen */
+ .bar:has(#dd[hidden]){display:none}
+ .bar:has(#dd[hidden])+main .hero{margin-top:20px}
+ footer .fname{display:none}
+ footer .logo svg{width:56px;height:56px}
 }
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
@@ -215,7 +220,7 @@ footer .logo{justify-content:center;color:var(--wine);margin-bottom:8px}
     <div class="wrap secs" id="secs"></div>
   </div>
 </main>
-<footer><div class="logo"><svg viewBox="0 0 200 200" aria-hidden="true"><use href="#jup"/></svg>Hotel Jupiter</div></footer>
+<footer><div class="logo"><svg viewBox="0 0 200 200" aria-hidden="true"><use href="#jup"/></svg><span class="fname">Hotel Jupiter</span></div></footer>
 
 <script>
 {
