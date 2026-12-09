@@ -131,6 +131,15 @@ button.pill{font:inherit;font-weight:500;font-size:16px}
 @media(prefers-reduced-motion:reduce){.ring{animation:none}}
 footer{background:var(--lav);color:var(--wine);padding:40px 20px;text-align:center;font-weight:500}
 footer .logo{justify-content:center;color:var(--wine);margin-bottom:8px}
+footer{padding-bottom:0}
+.ticker{margin:28px -20px 0;background:var(--wine);color:var(--pink);overflow:hidden;white-space:nowrap;padding:14px 0 calc(14px + env(safe-area-inset-bottom));font-size:18px;font-weight:500;cursor:default}
+.track{display:inline-flex;align-items:center;will-change:transform;animation:tick var(--td,40s) linear infinite}
+.ticker.paused .track,.ticker:hover .track{animation-play-state:paused}
+.track span{display:inline-flex;align-items:center}
+.track svg{width:22px;height:22px;margin:0 22px;flex:none}
+@keyframes tick{to{transform:translateX(-50%)}}
+.ticker.still{text-align:center;white-space:normal;padding-inline:20px}
+.ticker.still .track{animation:none;display:block;transition:opacity .4s}
 
 @media(max-width:900px){.flags{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:600px){
@@ -220,7 +229,7 @@ footer .logo{justify-content:center;color:var(--wine);margin-bottom:8px}
     <div class="wrap secs" id="secs"></div>
   </div>
 </main>
-<footer><div class="logo"><svg viewBox="0 0 200 200" aria-hidden="true"><use href="#jup"/></svg><span class="fname">Hotel Jupiter</span></div></footer>
+<footer><div class="logo"><svg viewBox="0 0 200 200" aria-hidden="true"><use href="#jup"/></svg><span class="fname">Hotel Jupiter</span></div><div class="ticker" id="ticker"><div class="track" id="track"></div></div></footer>
 
 <script>
 {
@@ -621,11 +630,39 @@ $('langmenu').addEventListener('click',()=>menu(false));
 document.addEventListener('click',e=>{if(!e.target.closest('#dd'))menu(false);});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'){menu(false);}});
 
+const MOTTO={
+pl:["Każdy dzień to nowa szansa, żeby zacząć od nowa.","Uśmiechnij się!","Po każdej burzy znów wychodzi słońce.","Miłego dnia!","Razem silniejsi!"],
+uk:["Кожен день — це новий шанс почати все спочатку.","Усміхнись!","Після кожної бурі знову виходить сонце.","Гарного дня!","Разом ми сильніші!"],
+ro:["Fiecare zi este o nouă șansă de a o lua de la capăt.","Zâmbește!","După fiecare furtună, iese din nou soarele.","O zi frumoasă!","Împreună suntem mai puternici!"],
+en:["Every day is a new chance to start again.","Smile!","After every storm, the sun comes out again.","Have a nice day!","Stronger together!"],
+hu:["Minden nap új esély arra, hogy újrakezdd.","Mosolyogj!","Minden vihar után újra kisüt a nap.","Szép napot!","Együtt erősebbek vagyunk!"],
+es:["Cada día es una nueva oportunidad para empezar de nuevo.","¡Sonríe!","Después de cada tormenta, vuelve a salir el sol.","¡Que tengas un buen día!","¡Juntos somos más fuertes!"],
+lt:["Kiekviena diena – nauja galimybė pradėti iš naujo.","Šypsokis!","Po kiekvienos audros vėl išlenda saulė.","Geros dienos!","Kartu – stipresni!"],
+ru:["Каждый день — это новый шанс начать всё сначала.","Улыбнись!","После каждой бури снова выходит солнце.","Хорошего дня!","Вместе мы сильнее!"]};
+let tickTimer=null;
+function ticker(c){
+  const t=$('ticker'),tr=$('track');
+  const list=c?MOTTO[c]:order.flatMap(l=>[MOTTO[l][3],MOTTO[l][4]]);
+  t.lang=c||'';clearInterval(tickTimer);
+  const esc=x=>x.replace(/[&<>]/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[m]));
+  const dot='<svg viewBox="0 0 200 200" aria-hidden="true"><use href="#jup"/></svg>';
+  if(still.matches){
+    t.classList.add('still');let i=0;tr.textContent=list[0];
+    tickTimer=setInterval(()=>{tr.style.opacity=0;setTimeout(()=>{i=(i+1)%list.length;tr.textContent=list[i];tr.style.opacity=1;},400);},4500);
+    return;
+  }
+  t.classList.remove('still');
+  const one=list.map(x=>'<span>'+esc(x)+'</span>'+dot).join('');
+  tr.innerHTML='<span class="seg">'+one+'</span><span class="seg" aria-hidden="true">'+one+'</span>';
+  requestAnimationFrame(()=>{const w=tr.scrollWidth/2;tr.style.setProperty('--td',Math.max(20,w/45)+'s');});
+}
+$('ticker').addEventListener('click',()=>$('ticker').classList.toggle('paused'));
 function show(){
   const c=location.hash.slice(1);
   const ok=order.includes(c);
   $('home').hidden=ok;$('lang').hidden=!ok;$('dd').hidden=!ok;menu(false);
   if(ok)render(c);else document.documentElement.lang='pl';
+  ticker(ok?c:null);
   window.scrollTo(0,0);
 }
 addEventListener('hashchange',show);
