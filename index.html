@@ -80,6 +80,8 @@ details{border-radius:0 56px 56px 0}
 .c-mint{background:var(--mint);color:var(--green)}
 .c-lav{background:var(--lav)}
 .c-blue{background:var(--blue)}
+.c-pink{background:var(--pink);color:var(--wine)}
+.c-wine{background:var(--wine);color:var(--pink)}.c-wine .num{background:var(--pink);color:var(--wine)}
 .c-green{background:var(--green);color:var(--mint)}.c-green .num{background:var(--mint);color:var(--green)}.c-green .vt{color:#fff}.c-green .vid{background:#00362d}
 .rules{margin:0;padding:0;list-style:none;counter-reset:r;display:grid;gap:14px;max-width:780px}
 .rules li{counter-increment:r;display:grid;grid-template-columns:40px minmax(0,1fr);gap:14px;align-items:start}
@@ -578,6 +580,16 @@ const infoHTML=c=>{const t=INFO[c],e=SOS[c];return `<div class="cards">
 <div class="card alert"><span class="cl">${t[4]}</span>${telLink(NUM.nl)}<span class="cn">${t[5]}</span></div>
 <div class="card sos"><div class="sosh"><a class="sosn" href="tel:112">112</a><div><span class="cl">${e[0]}</span><span class="sosw">${e[1]}</span></div></div><p class="cn">${e[2]}</p><span class="cn">${e[3]} <a href="tel:+319008844" style="white-space:nowrap;font-weight:700;color:inherit">0900-8844</a></span></div>
 </div>`};
+const EXTRA={
+pl:["Rower do pracy","Wydarzenia","Informacje pojawią się wkrótce."],
+uk:["Велосипед для поїздок на роботу","Події","Інформація з'явиться незабаром."],
+ro:["Bicicleta pentru drumul la muncă","Evenimente","Informațiile vor apărea în curând."],
+en:["Bike to work","Events","Information coming soon."],
+hu:["Kerékpár a munkába járáshoz","Események","Az információk hamarosan megjelennek."],
+es:["Bicicleta para ir al trabajo","Eventos","La información estará disponible pronto."],
+lt:["Dviratis į darbą","Renginiai","Informacija netrukus atsiras."],
+ru:["Велосипед для поездок на работу","События","Информация скоро появится."]};
+const soon=t=>`<div class="ph"><div class="ln" style="width:70%"></div><div class="ln" style="width:90%"></div><div class="ln" style="width:55%"></div><p>${t}</p></div>`;
 function render(c){
   const d=L[c];
   document.documentElement.lang=c;
@@ -594,7 +606,9 @@ function render(c){
     ['hotel',d.s[1],hotHTML(HOT[c]),'c-mint'],
     ['salka',d.s[2],recHTML(REC[c]),'c-lav'],
     ['pralnia',d.s[0],`<ol class="rules">${d.laundry.map(r=>`<li><span>${r}</span></li>`).join('')}</ol>`,'c-blue'],
-    ['platnosc',PAY[c],vid,'c-green']];
+    ['platnosc',PAY[c],vid,'c-green'],
+    ['rower',EXTRA[c][0],soon(EXTRA[c][2]),'c-pink'],
+    ['wydarzenia',EXTRA[c][1],soon(EXTRA[c][2]),'c-wine']];
   $('toc').innerHTML=items.map(([,t],i)=>`<a href="#${c}" data-s="${i}">${t}</a>`).join('');
   $('secs').innerHTML=items.map(([id,t,b,cl],i)=>`<details id="${id}" class="${cl}"><summary><span class="num">${i+1}</span><h2>${t}</h2>${chev}</summary><div class="body"><div class="inner">${b}</div></div></details>`).join('');
 }
