@@ -598,7 +598,7 @@ hu:["Ha kerékpárra van szükséged a munkába járáshoz, keresd Andrzejt:","H
 es:["Si necesitas una bicicleta para ir al trabajo, contacta con Andrzej:","Si te piden que vayas al punto de recogida de bicicletas, sigue estas indicaciones:","Contacto solo por mensaje de WhatsApp."],
 lt:["Jei tau reikia dviračio važiuoti į darbą, susisiek su Andžejumi:","Jei tavęs paprašys nueiti į dviračių atsiėmimo vietą, eik pagal šią instrukciją:","Susisiekti tik WhatsApp žinute."],
 ru:["Если тебе нужен велосипед, чтобы ездить на работу, свяжись с Анджеем:","Если тебя попросят подойти к месту выдачи велосипедов, иди по этой инструкции:","Связь только через сообщение в WhatsApp."]};
-const bikeHTML=c=>`<p class="bt">${BIKE[c][0]}</p><div class="cards"><div class="card"><span class="cl">Andrzej · WhatsApp</span><a class="cv" href="https://wa.me/31619948148" target="_blank" rel="noopener">+31 6 19948148</a><span class="cn">${BIKE[c][2]}</span></div></div><p class="bt">${BIKE[c][1]}</p><video class="vid" style="aspect-ratio:4/3" controls playsinline preload="metadata" src="video/rower.mp4#t=0.5"></video>`;
+const bikeHTML=c=>`<p class="bt">${BIKE[c][0]}</p><div class="cards"><div class="card"><span class="cl">Andrzej · WhatsApp</span><a class="cv" href="https://wa.me/31619948148" target="_blank" rel="noopener">+31 6 19948148</a><span class="cn">${BIKE[c][2]}</span></div></div><p class="bt">${BIKE[c][1]}</p><video class="vid" style="aspect-ratio:4/3" controls playsinline preload="metadata" src="video/rower-${c}.mp4#t=0.5"></video>`;
 const soon=t=>`<div class="ph"><div class="ln" style="width:70%"></div><div class="ln" style="width:90%"></div><div class="ln" style="width:55%"></div><p>${t}</p></div>`;
 function render(c){
   const d=L[c];
