@@ -80,7 +80,7 @@ details{border-radius:0 56px 56px 0}
 .c-mint{background:var(--mint);color:var(--green)}
 .c-lav{background:var(--lav)}
 .c-blue{background:var(--blue)}
-.c-pink{background:var(--pink);color:var(--wine)}
+.c-pink{background:var(--pink);color:var(--wine)}.bt{margin:0 0 14px;font-weight:500;max-width:780px}.cards+.bt{margin-top:26px}
 .c-wine{background:var(--wine);color:var(--pink)}.c-wine .num{background:var(--pink);color:var(--wine)}
 .c-green{background:var(--green);color:var(--mint)}.c-green .num{background:var(--mint);color:var(--green)}.c-green .vt{color:#fff}.c-green .vid{background:#00362d}
 .rules{margin:0;padding:0;list-style:none;counter-reset:r;display:grid;gap:14px;max-width:780px}
@@ -589,6 +589,16 @@ hu:["Kerékpár a munkába járáshoz","Események","Az információk hamarosan 
 es:["Bicicleta para ir al trabajo","Eventos","La información estará disponible pronto."],
 lt:["Dviratis į darbą","Renginiai","Informacija netrukus atsiras."],
 ru:["Велосипед для поездок на работу","События","Информация скоро появится."]};
+const BIKE={
+pl:["Jeżeli potrzebujesz roweru do pracy, skontaktuj się z Andrzejem:","Jeśli zostaniesz poproszony o podejście do miejsca odbioru roweru, idź według tej instrukcji:"],
+uk:["Якщо тобі потрібен велосипед, щоб їздити на роботу, зв'яжися з Анджеєм:","Якщо тебе попросять підійти до місця отримання велосипеда, йди за цією інструкцією:"],
+ro:["Dacă ai nevoie de o bicicletă pentru drumul la muncă, contactează-l pe Andrzej:","Dacă ți se cere să mergi la locul de ridicare a bicicletei, urmează aceste instrucțiuni:"],
+en:["If you need a bike to get to work, contact Andrzej:","If you are asked to go to the bike pick-up point, follow these directions:"],
+hu:["Ha kerékpárra van szükséged a munkába járáshoz, keresd Andrzejt:","Ha megkérnek, hogy menj el a kerékpár-átvételi helyre, kövesd ezt az útmutatót:"],
+es:["Si necesitas una bicicleta para ir al trabajo, contacta con Andrzej:","Si te piden que vayas al punto de recogida de bicicletas, sigue estas indicaciones:"],
+lt:["Jei tau reikia dviračio važiuoti į darbą, susisiek su Andžejumi:","Jei tavęs paprašys nueiti į dviračių atsiėmimo vietą, eik pagal šią instrukciją:"],
+ru:["Если тебе нужен велосипед, чтобы ездить на работу, свяжись с Анджеем:","Если тебя попросят подойти к месту выдачи велосипедов, иди по этой инструкции:"]};
+const bikeHTML=c=>`<p class="bt">${BIKE[c][0]}</p><div class="cards"><div class="card"><span class="cl">Andrzej</span>${telLink("+31 6 19948148")}</div></div><p class="bt">${BIKE[c][1]}</p><video class="vid" style="aspect-ratio:4/3" controls playsinline preload="metadata" src="video/rower.mp4#t=0.5"></video>`;
 const soon=t=>`<div class="ph"><div class="ln" style="width:70%"></div><div class="ln" style="width:90%"></div><div class="ln" style="width:55%"></div><p>${t}</p></div>`;
 function render(c){
   const d=L[c];
@@ -607,7 +617,7 @@ function render(c){
     ['salka',d.s[2],recHTML(REC[c]),'c-lav'],
     ['pralnia',d.s[0],`<ol class="rules">${d.laundry.map(r=>`<li><span>${r}</span></li>`).join('')}</ol>`,'c-blue'],
     ['platnosc',PAY[c],vid,'c-green'],
-    ['rower',EXTRA[c][0],soon(EXTRA[c][2]),'c-pink'],
+    ['rower',EXTRA[c][0],bikeHTML(c),'c-pink'],
     ['wydarzenia',EXTRA[c][1],soon(EXTRA[c][2]),'c-wine']];
   $('toc').innerHTML=items.map(([,t],i)=>`<a href="#${c}" data-s="${i}">${t}</a>`).join('');
   $('secs').innerHTML=items.map(([id,t,b,cl],i)=>`<details id="${id}" class="${cl}"><summary><span class="num">${i+1}</span><h2>${t}</h2>${chev}</summary><div class="body"><div class="inner">${b}</div></div></details>`).join('');
