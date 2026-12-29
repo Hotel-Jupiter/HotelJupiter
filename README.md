@@ -5,9 +5,14 @@ polski, ukraiński, rumuński, angielski, węgierski, hiszpański, litewski, ros
 
 - `index.html` – cała strona (treści, tłumaczenia, wygląd)
 - `video/` – filmy instruktażowe o płatności za zakwaterowanie (po jednym na język)
+- `poster/` – okładki filmów
+- `fonts/` – czcionki (łacińska i cyrylica)
+- `icons/`, `manifest.webmanifest`, `sw.js` – ikona na ekranie telefonu i działanie bez internetu
+- `og.jpg` – obrazek przy wysyłaniu linku
 - `qr/` – kody QR
 
 Bezpośredni link do języka: dodaj `#pl`, `#uk`, `#ro`, `#en`, `#hu`, `#es`, `#lt` lub `#ru` na końcu adresu.
+Link do sekcji: `#pl/pralnia` albo bez języka `#pralnia` (sekcje: zakwaterowanie, hotel, salka, pralnia, platnosc, rower, wydarzenia).
 
 Adres strony: https://hotel-jupiter.github.io/HotelJupiter/
 
