@@ -1,6 +1,6 @@
 # Hotel Jupiter
 
-Strona informacyjna dla gości Hotelu Jupiter (otwierana kodem QR), w 8 językach:
+Strona informacyjna dla gości Hotelu Jupiter (otwierana kodem QR), w 10 językach:
 polski, ukraiński, rumuński, angielski, węgierski, hiszpański, litewski, rosyjski.
 
 - `index.html` – cała strona (treści, tłumaczenia, wygląd)
